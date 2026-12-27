@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OORU SQUAD — 3D Action Game</title>
+  <script type="module" crossorigin src="./assets/index-Dgza6dqQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cl0OuZQo.css">
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Crosshair -->
+    <div id="crosshair" class="hidden" aria-hidden="true">
+      <div class="ch-line ch-top"></div>
+      <div class="ch-line ch-bottom"></div>
+      <div class="ch-line ch-left"></div>
+      <div class="ch-line ch-right"></div>
+      <div class="ch-dot"></div>
+    </div>
+
+    <!-- Damage Vignette -->
+    <div id="damage-flash" aria-hidden="true"></div>
+
+    <!-- Top Objective Banner -->
+    <div id="objective-bar" class="hidden">
+      <div class="obj-tag">MISSION</div>
+      <div id="objective-text">Recruit your 4 friends</div>
+      <div id="objective-sub">0/4 Friends</div>
+    </div>
+
+    <!-- Boss Health Bar -->
+    <div id="boss-hud" class="hidden">
+      <div class="boss-title">
+        <span class="boss-skull">👑</span>
+        <span id="boss-name">KAALI — MAIN THUG BOSS</span>
+        <span id="gang-remaining">10 Thugs + Boss</span>
+      </div>
+      <div class="boss-track">
+        <div id="boss-fill"></div>
+      </div>
+    </div>
+
+    <!-- Top-Right Squad Status -->
+    <div id="squad-panel" class="hidden">
+      <div class="panel-title">OORU SQUAD</div>
+      <div id="squad-list"></div>
+    </div>
+
+    <!-- Bottom-Left Minimap -->
+    <div id="minimap-wrap" class="hidden">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div class="minimap-legend">
+        <span><i class="dot hero"></i>You</span>
+        <span><i class="dot friend"></i>Friend</span>
+        <span><i class="dot armory"></i>Guns</span>
+        <span><i class="dot enemy"></i>Thug</span>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Player / Weapon / Car HUD -->
+    <div id="player-hud" class="hidden">
+      <div id="car-badge" class="hidden">
+        <div class="car-speed"><span id="speed-val">0</span> <small>KM/H</small></div>
+        <div class="car-meta">SQUAD <span id="car-squad">1/5</span> • [L] Lights • [H] Horn</div>
+      </div>
+      <div class="hud-card">
+        <div class="hp-row">
+          <span class="hud-lbl">HP</span>
+          <div class="hp-track"><div id="player-hp-fill"></div></div>
+          <span id="player-hp-num">100</span>
+        </div>
+        <div class="ammo-row">
+          <span id="weapon-name" class="weapon-name">UNARMED</span>
+          <span id="ammo-display" class="ammo-num">— / —</span>
+        </div>
+      </div>
+      <div class="controls-hint" id="controls-hint">
+        WASD Move • Mouse Look • E Interact • Shift Sprint • Space Jump
+      </div>
+    </div>
+
+    <!-- Interaction Prompt -->
+    <div id="interact-prompt" class="hidden">
+      <span class="key-cap">E</span>
+      <span id="interact-text">Open Door</span>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden"></div>
+
+    <!-- Pointer Lock Notice -->
+    <div id="lock-hint" class="hidden">Click screen to aim &amp; look around (ESC for cursor)</div>
+
+    <!-- Dialogue Overlay -->
+    <div id="dialogue-box" class="hidden">
+      <div class="dlg-portrait" id="dlg-portrait">A</div>
+      <div class="dlg-body">
+        <div class="dlg-speaker" id="dlg-speaker">ARJUN</div>
+        <div class="dlg-text" id="dlg-text">...</div>
+        <div class="dlg-footer">
+          <span class="dlg-progress" id="dlg-progress">1 / 2</span>
+          <button id="dlg-next-btn" type="button">NEXT [SPACE / E]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen">
+      <div class="title-backdrop"></div>
+      <div class="title-content">
+        <div class="title-badge">SINGLE PLAYER • 3D OPEN-TOWN ACTION</div>
+        <h1 class="title-logo">OORU <span>SQUAD</span></h1>
+        <p class="title-tagline">
+          Kaali gang oorula periya prachana pandraanga.<br />
+          Un 4 friends-ah veetla poi koopdu, Armory-la gun edu, car-la eri thugs-ah mudichidu!
+        </p>
+        <div class="title-features">
+          <div class="feat"><b>5</b><span>Hero Squad</span></div>
+          <div class="feat"><b>5</b><span>Openable Houses</span></div>
+          <div class="feat"><b>1</b><span>Drivable Car</span></div>
+          <div class="feat"><b>10+1</b><span>Thug Gang &amp; Boss</span></div>
+        </div>
+        <button id="play-btn" type="button">PLAY GAME</button>
+        <div class="title-controls">
+          <span><b>WASD</b> Move / Drive</span>
+          <span><b>E</b> Door / Talk / Car / Guns</span>
+          <span><b>LMB</b> Shoot</span>
+          <span><b>R</b> Reload</span>
+          <span><b>Space</b> Jump / Drift</span>
+          <span><b>H</b> Horn</span>
+          <span><b>V</b> Cam</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory / Game Over Screen -->
+    <div id="end-screen" class="hidden">
+      <div class="end-card">
+        <div id="end-badge" class="end-badge">MISSION COMPLETE</div>
+        <h2 id="end-title">OORU KAAPATHA PATTADHU!</h2>
+        <p id="end-desc">Kaali gang completely wiped out. All 5 legends stand tall!</p>
+        <div id="end-stats" class="end-stats"></div>
+        <button id="restart-btn" type="button">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
